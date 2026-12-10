@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="no">
+<head>
+  <meta charset="utf-8">
+  <title><%= tittel %></title>
+</head>
+<body>
+  <h1><%= tittel %></h1>
+  <ul>
+    <% arrangementer.forEach(a => { %>
+      <li>
+        <a href="/arrangementer/<%= a.id %>"><%= a.navn %></a>
+        – <%= a.dato %>, <%= a.sted %>
+      </li>
+    <% }) %>
+  </ul>
+  <a href="/">Tilbake til forsiden</a>
+</body>
+</html>
