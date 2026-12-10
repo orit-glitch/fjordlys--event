@@ -1,0 +1,17 @@
+<%- include("partials/header", { tittel: "Påmeldte" }) %>
+<h1>Påmeldte</h1>
+<p>Totalt antall påmeldinger: <strong><%= paameldinger.length %></strong></p>
+<% for (const a of arrangementer) { %>
+    <% const liste = paameldinger.filter(p => p.arrangementId === a.id); %>
+    <section class="panel">
+        <h2><%= a.navn %> (<%= liste.length %>)</h2>
+        <% if (liste.length === 0) { %>
+            <p>Ingen har meldt seg på ennå.</p>
+        <% } else { %>
+            <ul>
+                <% for (const p of liste) { %><li><%= p.navn %></li><% } %>
+            </ul>
+        <% } %>
+    </section>
+<% } %>
+<%- include("partials/footer") %>

@@ -1,11 +1,8 @@
-<!doctype html>
-<html lang="no">
-<head>
-  <meta charset="utf-8">
-  <title><%= tittel %></title>
-</head>
-<body>
-  <h1><%= tittel %></h1>
-  <p>Kommende arrangementer: <%= arrangementer.length %></p>
-</body>
-</html>
+<%- include("partials/header", { tittel: "Forside" }) %>
+<section class="hero">
+    <p class="eyebrow">Jessheim · Konserter · Kurs · Firmafester</p>
+    <h1>Velkommen til Fjordlys Event</h1>
+    <p>Vi arrangerer konserter, kurs og firmafester. Finn et arrangement som passer for deg, og meld deg på direkte på nettsiden.</p>
+    <a class="button" href="/arrangementer">Se arrangementer</a>
+</section>
+<%- include("partials/footer") %>

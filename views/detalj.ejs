@@ -1,11 +1,20 @@
-<!doctype html>
-<html lang="no">
-<head><meta charset="utf-8"><title><%= tittel %></title></head>
-<body>
-  <h1><%= arrangement.navn %></h1>
-  <p>Dato: <%= arrangement.dato %></p>
-  <p>Sted: <%= arrangement.sted %></p>
-  <p>Pris: <%= arrangement.pris %> kr</p>
-  <a href="/arrangementer">Tilbake til listen</a>
-</body>
-</html>
+<%- include("partials/header", { tittel: arrangement.navn }) %>
+<a href="/arrangementer">← Alle arrangementer</a>
+<h1><%= arrangement.navn %></h1>
+<section class="panel">
+    <p>Kategori: <%= arrangement.kategori %></p>
+    <p>Dato: <%= arrangement.dato %></p>
+    <p>Sted: <%= arrangement.sted %></p>
+    <p>Pris: <%= arrangement.pris %> kr</p>
+</section>
+<section class="panel form-panel">
+    <h2>Meld deg på</h2>
+    <% if (feil) { %><p class="error" role="alert"><%= feil %></p><% } %>
+    <form action="/pamelding" method="POST">
+        <input type="hidden" name="arrangementId" value="<%= arrangement.id %>">
+        <label for="navn">Navn</label>
+        <input id="navn" name="navn" type="text" required maxlength="80" value="<%= navn %>">
+        <button type="submit">Meld meg på</button>
+    </form>
+</section>
+<%- include("partials/footer") %>

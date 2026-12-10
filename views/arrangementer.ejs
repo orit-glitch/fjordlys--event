@@ -1,19 +1,19 @@
-<!doctype html>
-<html lang="no">
-<head>
-  <meta charset="utf-8">
-  <title><%= tittel %></title>
-</head>
-<body>
-  <h1><%= tittel %></h1>
-  <ul>
-    <% arrangementer.forEach(a => { %>
-      <li>
-        <a href="/arrangementer/<%= a.id %>"><%= a.navn %></a>
-        – <%= a.dato %>, <%= a.sted %>
-      </li>
-    <% }) %>
-  </ul>
-  <a href="/">Tilbake til forsiden</a>
-</body>
-</html>
+<%- include("partials/header", { tittel: "Arrangementer" }) %>
+<h1>Arrangementer</h1>
+<p>Finn ditt neste arrangement i Jessheim.</p>
+<% if (arrangementer.length === 0) { %>
+    <p>Ingen arrangementer er planlagt.</p>
+<% } else { %>
+    <div class="cards">
+    <% for (const a of arrangementer) { %>
+        <article class="panel">
+            <p class="eyebrow"><%= a.kategori %></p>
+            <h2><a href="/arrangementer/<%= a.id %>"><%= a.navn %></a></h2>
+            <p><%= a.dato %> · <%= a.sted %></p>
+            <p><strong><%= a.pris %> kr</strong></p>
+            <a class="button" href="/arrangementer/<%= a.id %>">Les mer og meld deg på</a>
+        </article>
+    <% } %>
+    </div>
+<% } %>
+<%- include("partials/footer") %>

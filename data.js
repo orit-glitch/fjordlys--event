@@ -1,7 +1,7 @@
-export const arrangementer = [
-  { id: 1, navn: "Juleball", kategori: "ball", dato: "2026-12-18", sted: "Jessheim kirke", pris: 250 },
-  { id: 2, navn: "Julekonsert", kategori: "konsert", dato: "2026-12-20", sted: "Kulturhuset", pris: 150 },
-  { id: 3, navn: "Foredrag om nordlys", kategori: "foredrag", dato: "2026-12-22", sted: "Biblioteket", pris: 0 },
+const arrangementer = [
+    { id: 1, navn: "Julekonsert i kirka", kategori: "konsert", dato: "2026-12-18", sted: "Jessheim kirke", pris: 250 },
+    { id: 2, navn: "Kurs i lyd og lys", kategori: "kurs", dato: "2027-01-12", sted: "Jessheim", pris: 400 },
+    { id: 3, navn: "Vinterfest for bedrifter", kategori: "firmafest", dato: "2027-01-23", sted: "Jessheim", pris: 550 }
 ];
-
-export const paameldinger = [];
+const paameldinger = [];
+module.exports = { arrangementer, paameldinger };

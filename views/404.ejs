@@ -1,9 +1,5 @@
-<!doctype html>
-<html lang="no">
-<head><meta charset="utf-8"><title><%= tittel %></title></head>
-<body>
-  <h1>404</h1>
-  <p><%= tittel %></p>
-  <a href="/">Til forsiden</a>
-</body>
-</html>
+<%- include("partials/header", { tittel: "Siden finnes ikke" }) %>
+<h1>404 – Siden finnes ikke</h1>
+<p>Vi finner ikke siden eller arrangementet du leter etter.</p>
+<a class="button" href="/arrangementer">Til arrangementer</a>
+<%- include("partials/footer") %>
