@@ -11,10 +11,25 @@ app.get("/", (req, res) => {
   res.render("index", { tittel: "Fjordlys Event", arrangementer });
 });
 
-app.listen(3000, () => {
-  console.log("Serveren kjører på http://localhost:3000");
-});
-
 app.get("/arrangementer", (req, res) => {
   res.render("arrangementer", { tittel: "Arrangementer", arrangementer });
+});
+
+app.get("/arrangementer/:id", (req, res) => {
+  const id = Number(req.params.id);
+  const arrangement = arrangementer.find((a) => a.id === id);
+
+  if (!arrangement) {
+    return res.status(404).render("404", { tittel: "Fant ikke arrangementet" });
+  }
+
+  res.render("detalj", { tittel: arrangement.navn, arrangement });
+});
+
+app.use((req, res) => {
+  res.status(404).render("404", { tittel: "Fant ikke siden" });
+});
+
+app.listen(3000, () => {
+  console.log("Serveren kjører på http://localhost:3000");
 });
